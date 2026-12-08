@@ -18,20 +18,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Gradle
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
 
       - name: Run Detekt static analysis
-        run: ./gradlew detekt
+        run: gradle detekt
 
       - name: Run Android Lint security checks
-        run: ./gradlew :app:lintRelease :core-crypto:lintRelease :data:lintRelease
+        run: gradle :app:lintRelease :core-crypto:lintRelease :data:lintRelease
 
       - name: Run JVM unit tests (crypto, domain, data)
-        run: ./gradlew :core-crypto:testDebugUnitTest :domain:testDebugUnitTest :data:testDebugUnitTest
+        run: gradle :core-crypto:testDebugUnitTest :domain:testDebugUnitTest :data:testDebugUnitTest
 
       - name: Verify release build & R8 minification
-        run: ./gradlew :app:assembleRelease
+        run: gradle :app:assembleRelease
 
       - name: Run dependency vulnerability scan (OSV Scanner)
         uses: google/osv-scanner-action/osv-scanner-action@v1.9.1

@@ -26,8 +26,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Generate Gradle Wrapper if absent
-        if: ${{ hashFiles('gradlew') == '' }}
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
@@ -56,10 +58,18 @@ jobs:
           gradle :app:assembleRelease
           rm -f "${{ runner.temp }}/release.keystore"
 
-      - name: Prepare Downloadable APK & SHA-256 Checksum
+      - name: Prepare & Verify Downloadable APK & SHA-256 Checksum
         id: pkg
         run: |
-          APK_SRC=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          APK_SRC=$(find app/build/outputs/apk/release -name "*.apk" ! -name "*-unsigned.apk" | head -n 1)
+          if [ -z "$APK_SRC" ]; then
+            echo "Signed release APK not found."
+            exit 1
+          fi
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name "apksigner" | sort -V | tail -n 1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose "$APK_SRC"
+          fi
           cp "$APK_SRC" SecureVault-release.apk
           sha256sum SecureVault-release.apk > SecureVault-release.apk.sha256
           echo "tag=${{ github.event.inputs.release_tag || github.ref_name }}" >> "$GITHUB_OUTPUT"

@@ -119,7 +119,7 @@ class KeyHierarchyAndRecoveryTest {
                         init(Cipher.ENCRYPT_MODE, aesKey)
                     }
                     val bioHeader = keyHierarchy.enableBiometricSlot(header, vmk, encCipher)
-                    val iv = bioHeader.biometricSlot!!.iv!!
+                    val iv = requireNotNull(bioHeader.biometricSlot?.iv)
 
                     val decCipher = Cipher.getInstance("AES/GCM/NoPadding").apply {
                         init(Cipher.DECRYPT_MODE, aesKey, GCMParameterSpec(128, iv))
