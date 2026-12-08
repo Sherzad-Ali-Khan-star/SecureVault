@@ -1,0 +1,6 @@
+{
+  "name": "SecureVault",
+  "description": "Offline-only private file locker for Android with envelope encryption, Argon2id key derivation, StrongBox/TEE Keystore protection, and OWASP MASVS L2 alignment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

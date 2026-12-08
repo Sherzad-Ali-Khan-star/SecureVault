@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Only temporary, user-confirmed export files live here and are wiped immediately after share -->
+    <cache-path
+        name="ephemeral_exports"
+        path="ephemeral_exports/" />
+</paths>

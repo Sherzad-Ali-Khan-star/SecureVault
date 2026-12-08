@@ -1,0 +1,28 @@
+build:
+  maxIssues: 0
+
+complexity:
+  LongMethod:
+    threshold: 80
+  TooManyFunctions:
+    thresholdInFiles: 25
+    thresholdInClasses: 20
+
+style:
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - reason: "Never log potentially sensitive data via android.util.Log directly; use SecureLog (no-op in release)."
+        value: "android.util.Log.d"
+      - reason: "Never log potentially sensitive data via android.util.Log directly; use SecureLog (no-op in release)."
+        value: "android.util.Log.v"
+      - reason: "Never log potentially sensitive data via android.util.Log directly; use SecureLog (no-op in release)."
+        value: "android.util.Log.i"
+      - reason: "Use SecureLog or wipe exceptions without sensitive fields."
+        value: "java.io.PrintStream.println"
+  MagicNumber:
+    active: false
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true
